@@ -1,0 +1,26 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (if you use npx serve, vercel, etc.)
+node_modules/
+npm-debug.log*
+.npm/
+
+# Build / deploy artifacts
+dist/
+.cache/
+.netlify/
+.vercel/
+
+# Logs & env
+*.log
+.env
+.env.local

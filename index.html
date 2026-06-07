@@ -250,23 +250,39 @@ body {
 }
 
 .frame {
-  border-radius: 16px;
-  border: 4px solid #ffffff;
-  box-shadow: 10px 12px 28px var(--shadow);
+  background: #ffffff;
+  padding: 10px 10px 0;
+  border-radius: 3px;
+  box-shadow: 10px 14px 32px var(--shadow);
   overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
   cursor: pointer;
-  background: #ffffff;
+  display: flex;
+  flex-direction: column;
 }
 
 .frame:hover {
   transform: translateY(-10px) rotate(0deg) scale(1.03) !important;
-  box-shadow: 14px 18px 36px var(--shadow);
+  box-shadow: 16px 22px 40px var(--shadow);
   z-index: 5;
 }
 
 .frame .ph {
-  width: 100%; height: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #c8c0b0;
+}
+
+.frame .caption {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--bubble);
+  font-size: 0.78rem;
+  color: #666;
+  font-style: italic;
+  letter-spacing: 0.01em;
 }
 
 /* varied sizes & rotations to feel layered */
@@ -378,11 +394,11 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <p class="tag">moments i didn't want to forget — light, texture, and quiet little scenes.</p>
   </div>
   <div class="moodboard">
-    <div class="frame f-tall r1"><div class="ph">35mm · 01</div></div>
-    <div class="frame f-wide r2"><div class="ph">golden hour</div></div>
-    <div class="frame f-sq r3"><div class="ph">still life</div></div>
-    <div class="frame f-small r4"><div class="ph">street</div></div>
-    <div class="frame f-tall r5"><div class="ph">portrait</div></div>
+    <div class="frame f-tall r1"><div class="ph"></div><span class="caption">35mm · 01</span></div>
+    <div class="frame f-wide r2"><div class="ph"></div><span class="caption">golden hour</span></div>
+    <div class="frame f-sq r3"><div class="ph"></div><span class="caption">still life</span></div>
+    <div class="frame f-small r4"><div class="ph"></div><span class="caption">street</span></div>
+    <div class="frame f-tall r5"><div class="ph"></div><span class="caption">portrait</span></div>
     <span class="sticker" style="top:-10px; left:8%;">my faves ♡</span>
   </div>
 </section>
@@ -395,11 +411,11 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <p class="tag">fits, layering experiments, and the textures i keep coming back to.</p>
   </div>
   <div class="moodboard">
-    <div class="frame f-wide r2"><div class="ph">fit of the week</div></div>
-    <div class="frame f-tall r1"><div class="ph">layers</div></div>
-    <div class="frame f-small r4"><div class="ph">details</div></div>
-    <div class="frame f-sq r3"><div class="ph">colour study</div></div>
-    <div class="frame f-small r5"><div class="ph">thrifted</div></div>
+    <div class="frame f-wide r2"><div class="ph"></div><span class="caption">fit of the week</span></div>
+    <div class="frame f-tall r1"><div class="ph"></div><span class="caption">layers</span></div>
+    <div class="frame f-small r4"><div class="ph"></div><span class="caption">details</span></div>
+    <div class="frame f-sq r3"><div class="ph"></div><span class="caption">colour study</span></div>
+    <div class="frame f-small r5"><div class="ph"></div><span class="caption">thrifted</span></div>
     <span class="sticker" style="top:-12px; right:10%;">ootd ✶</span>
   </div>
 </section>
@@ -412,11 +428,11 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <p class="tag">a progress log — watching the line get a little more sure of itself.</p>
   </div>
   <div class="moodboard">
-    <div class="frame f-sq r1"><div class="ph">day 01</div></div>
-    <div class="frame f-tall r3"><div class="ph">studies</div></div>
-    <div class="frame f-wide r2"><div class="ph">gesture</div></div>
-    <div class="frame f-small r4"><div class="ph">ink</div></div>
-    <div class="frame f-sq r5"><div class="ph">latest</div></div>
+    <div class="frame f-sq r1"><div class="ph"></div><span class="caption">day 01</span></div>
+    <div class="frame f-tall r3"><div class="ph"></div><span class="caption">studies</span></div>
+    <div class="frame f-wide r2"><div class="ph"></div><span class="caption">gesture</span></div>
+    <div class="frame f-small r4"><div class="ph"></div><span class="caption">ink</span></div>
+    <div class="frame f-sq r5"><div class="ph"></div><span class="caption">latest</span></div>
     <span class="sticker" style="bottom:-12px; left:14%;">getting there! ✎</span>
   </div>
 </section>

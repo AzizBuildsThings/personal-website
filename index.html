@@ -193,9 +193,16 @@ body {
   padding: 70px 5vw 80px;
   position: relative;
   margin: 30px clamp(12px, 2.2vw, 26px);
-  border-radius: 40px;
+  border-radius: 30px;
   box-shadow: 0 24px 58px rgba(15,22,28,0.40);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
+.section.is-hidden {
+  opacity: 0;
+  transform: scale(0.96) translateY(10px);
+  pointer-events: none;
+}
+.section.is-collapsed { display: none; }
 
 .section.photo   { background: var(--photo); }
 .section.fashion { background: var(--fashion); }
@@ -244,9 +251,10 @@ body {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 22px;
+  gap: 20px;
   justify-content: center;
   align-items: center;
+  padding: 20px 0;
 }
 
 .frame {
@@ -259,6 +267,8 @@ body {
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  position: relative;
+  margin: 10px 0;
 }
 
 .frame:hover {
@@ -297,6 +307,36 @@ body {
 .r4 { transform: rotate(6deg); }
 .r5 { transform: rotate(-3deg); margin-top: 30px; }
 
+/* keyboard key "see more" button — depth toward upper-right */
+.btn-more {
+  display: block;
+  width: fit-content;
+  margin: 48px auto -10px;
+  font-family: var(--pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-ink);
+  background: linear-gradient(150deg, #c4604a 0%, #b0533a 100%);
+  border: 2px solid var(--ink);
+  border-radius: 8.5px;
+  padding: 8px 26px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow:
+    -1px  1px 0 0 var(--ink),
+    -2px  2px 0 0 var(--ink),
+    -3px  3px 0 0 var(--ink),
+    -4px  5px 3px 0 rgba(20,28,34,0.22);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
+}
+.btn-more:hover {
+  background: linear-gradient(150deg, #d06e58 0%, #c0604a 100%);
+}
+.btn-more:active {
+  transform: translate(-4px, 4px);
+  box-shadow: -1px 1px 0 0 var(--ink), 0 2px 4px rgba(20,28,34,0.2);
+}
+
 /* little caption stickers */
 .sticker {
   position: absolute;
@@ -308,7 +348,7 @@ body {
   border-radius: 6px;
   padding: 2px 10px;
   box-shadow: 2px 2px 0 var(--shadow);
-  transform: rotate(-4deg);
+  transform: rotate(10deg);
   z-index: 6;
 }
 
@@ -318,7 +358,7 @@ footer {
   padding: 70px 6vw;
   text-align: center;
   margin: 30px clamp(12px, 2.2vw, 26px) 40px;
-  border-radius: 40px;
+  border-radius: 30px;
   box-shadow: 0 24px 58px rgba(15,22,28,0.40);
 }
 
@@ -399,8 +439,9 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <div class="frame f-sq r3"><div class="ph"></div><span class="caption">still life</span></div>
     <div class="frame f-small r4"><div class="ph"></div><span class="caption">street</span></div>
     <div class="frame f-tall r5"><div class="ph"></div><span class="caption">portrait</span></div>
-    <span class="sticker" style="top:-10px; left:8%;">my faves ♡</span>
+    <span class="sticker" style="top:15px; left:15%;">my faves ♡</span>
   </div>
+  <a href="#" class="btn-more">see more</a>
 </section>
 
 <!-- FASHION -->
@@ -418,6 +459,7 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <div class="frame f-small r5"><div class="ph"></div><span class="caption">thrifted</span></div>
     <span class="sticker" style="top:-12px; right:10%;">ootd ✶</span>
   </div>
+  <a href="#" class="btn-more">see more</a>
 </section>
 
 <!-- SKETCHING -->
@@ -435,6 +477,7 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <div class="frame f-sq r5"><div class="ph"></div><span class="caption">latest</span></div>
     <span class="sticker" style="bottom:-12px; left:14%;">getting there! ✎</span>
   </div>
+  <a href="#" class="btn-more">see more</a>
 </section>
 
 <!-- FOOTER -->
@@ -455,6 +498,34 @@ const obs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// see more — expand section, collapse others
+document.querySelectorAll('.btn-more').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    const active = btn.closest('.section');
+    const isExpanded = active.classList.contains('is-expanded');
+    const all = document.querySelectorAll('.section');
+
+    if (isExpanded) {
+      active.classList.remove('is-expanded');
+      all.forEach(s => {
+        s.classList.remove('is-collapsed');
+        requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('is-hidden')));
+      });
+      btn.textContent = 'see more';
+    } else {
+      active.classList.add('is-expanded');
+      all.forEach(s => {
+        if (s !== active) {
+          s.classList.add('is-hidden');
+          setTimeout(() => s.classList.add('is-collapsed'), 420);
+        }
+      });
+      btn.textContent = 'see less';
+    }
+  });
+});
 
 // subtle parallax on hero floaties (gentle, complements the orbit drift)
 document.addEventListener('mousemove', (e) => {

@@ -197,11 +197,7 @@ body {
   box-shadow: 0 24px 58px rgba(15,22,28,0.40);
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
-.section.is-hidden {
-  opacity: 0;
-  transform: scale(0.96) translateY(10px);
-  pointer-events: none;
-}
+.section.is-hidden  { opacity: 0; transform: scale(0.96) translateY(10px); pointer-events: none; }
 .section.is-collapsed { display: none; }
 
 .section.photo   { background: var(--photo); }
@@ -251,7 +247,7 @@ body {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 110px;
   justify-content: center;
   align-items: center;
   padding: 20px 0;
@@ -301,40 +297,124 @@ body {
 .f-sq    { width: 240px; height: 240px; }
 .f-small { width: 180px; height: 220px; }
 
-.r1 { transform: rotate(-5deg); }
-.r2 { transform: rotate(4deg); margin-top: 40px; }
-.r3 { transform: rotate(-2deg); margin-top: -20px; }
-.r4 { transform: rotate(6deg); }
-.r5 { transform: rotate(-3deg); margin-top: 30px; }
+.r1 { transform: rotate(-8deg); }
+.r2 { transform: rotate(6deg);  margin-top: 65px; }
+.r3 { transform: rotate(-11deg); margin-top: -45px; }
+.r4 { transform: rotate(9deg);  margin-top: 30px; }
+.r5 { transform: rotate(-5deg); margin-top: 50px; }
 
-/* keyboard key "see more" button — depth toward upper-right */
-.btn-more {
-  display: block;
-  width: fit-content;
-  margin: 48px auto -10px;
-  font-family: var(--pixel);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  color: var(--accent-ink);
-  background: linear-gradient(150deg, #c4604a 0%, #b0533a 100%);
-  border: 2px solid var(--ink);
-  border-radius: 8.5px;
-  padding: 8px 26px 10px;
+/* photo stacks */
+.stack-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
   cursor: pointer;
-  text-decoration: none;
-  box-shadow:
-    -1px  1px 0 0 var(--ink),
-    -2px  2px 0 0 var(--ink),
-    -3px  3px 0 0 var(--ink),
-    -4px  5px 3px 0 rgba(20,28,34,0.22);
-  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
 }
-.btn-more:hover {
-  background: linear-gradient(150deg, #d06e58 0%, #c0604a 100%);
+
+.stack-label {
+  font-family: var(--pixel);
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
 }
-.btn-more:active {
-  transform: translate(-4px, 4px);
-  box-shadow: -1px 1px 0 0 var(--ink), 0 2px 4px rgba(20,28,34,0.2);
+
+.photo-stack {
+  position: relative;
+  width: 195px;
+  height: 230px;
+}
+
+.photo-stack .frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+}
+
+/* bottom: wide landscape, kicked hard left and down */
+.photo-stack .frame:nth-child(1) {
+  width: 255px; height: 165px;
+  transform: rotate(-15deg) translate(-22px, 18px);
+  z-index: 1;
+}
+/* middle: tall portrait, pushed right and up */
+.photo-stack .frame:nth-child(2) {
+  width: 152px; height: 262px;
+  transform: rotate(11deg) translate(18px, -12px);
+  z-index: 2;
+}
+/* top: portrait, sits roughly centred */
+.photo-stack .frame:nth-child(3) {
+  width: 175px; height: 245px;
+  transform: rotate(-3deg) translate(-5px, 3px);
+  z-index: 3;
+  cursor: pointer;
+}
+
+/* only the top frame lifts on hover */
+.photo-stack .frame:nth-child(3):hover {
+  transform: translateY(-14px) rotate(0deg) scale(1.06) !important;
+  z-index: 10;
+}
+/* bottom two: locked, no hover lift */
+.photo-stack .frame:nth-child(1):hover {
+  transform: rotate(-15deg) translate(-22px, 18px) !important;
+  box-shadow: 10px 14px 32px var(--shadow) !important;
+  z-index: 1;
+}
+.photo-stack .frame:nth-child(2):hover {
+  transform: rotate(11deg) translate(18px, -12px) !important;
+  box-shadow: 10px 14px 32px var(--shadow) !important;
+  z-index: 2;
+}
+
+/* gallery view */
+.gallery-view { display: none; opacity: 0; transition: opacity 0.35s ease; }
+.gallery-view.show { display: block; }
+.gallery-view.visible { opacity: 1; }
+
+.gallery-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.gallery-title {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.gallery-back {
+  font-family: var(--pixel);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.gallery-back:hover { color: var(--accent); }
+
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+  padding: 10px 0 10px;
+}
+
+.gallery-frame {
+  width: 175px;
+  height: 240px;
+  margin: 0;
+  flex-shrink: 0;
 }
 
 /* little caption stickers */
@@ -375,15 +455,15 @@ footer .links a {
   font-family: var(--bubble);
   font-weight: 600;
   text-decoration: none;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--accent-ink);
+  background: var(--accent);
   border: 2px solid var(--ink);
   border-radius: 100px;
   padding: 10px 22px;
   box-shadow: 3px 3px 0 var(--shadow);
   transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
 }
-footer .links a:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--shadow); background: var(--accent); color: var(--accent-ink); }
+footer .links a:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--shadow); background: #c4604a; color: var(--accent-ink); }
 
 footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft); margin-top: 40px; }
 
@@ -434,14 +514,41 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <p class="tag">moments i didn't want to forget — light, texture, and quiet little scenes.</p>
   </div>
   <div class="moodboard">
-    <div class="frame f-tall r1"><div class="ph"></div><span class="caption">35mm · 01</span></div>
-    <div class="frame f-wide r2"><div class="ph"></div><span class="caption">golden hour</span></div>
-    <div class="frame f-sq r3"><div class="ph"></div><span class="caption">still life</span></div>
-    <div class="frame f-small r4"><div class="ph"></div><span class="caption">street</span></div>
-    <div class="frame f-tall r5"><div class="ph"></div><span class="caption">portrait</span></div>
-    <span class="sticker" style="top:15px; left:15%;">my faves ♡</span>
+    <div class="stack-group r1">
+      <span class="stack-label">nature</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">forest</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">shore</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">sky</span></div>
+      </div>
+    </div>
+    <div class="stack-group r2">
+      <span class="stack-label">portraits</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">soft light</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">candid</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">close up</span></div>
+      </div>
+    </div>
+    <div class="stack-group r3">
+      <span class="stack-label">street</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">city</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">motion</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">night</span></div>
+      </div>
+    </div>
+    <div class="stack-group r4">
+      <span class="stack-label">film</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">grain</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">expired</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">double</span></div>
+      </div>
+    </div>
+    <span class="sticker" style="top:15px; left:8%;">my faves ♡</span>
   </div>
-  <a href="#" class="btn-more">see more</a>
+  <div class="gallery-view"></div>
 </section>
 
 <!-- FASHION -->
@@ -452,14 +559,41 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <p class="tag">fits, layering experiments, and the textures i keep coming back to.</p>
   </div>
   <div class="moodboard">
-    <div class="frame f-wide r2"><div class="ph"></div><span class="caption">fit of the week</span></div>
-    <div class="frame f-tall r1"><div class="ph"></div><span class="caption">layers</span></div>
-    <div class="frame f-small r4"><div class="ph"></div><span class="caption">details</span></div>
-    <div class="frame f-sq r3"><div class="ph"></div><span class="caption">colour study</span></div>
-    <div class="frame f-small r5"><div class="ph"></div><span class="caption">thrifted</span></div>
+    <div class="stack-group r1">
+      <span class="stack-label">fits</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">ootd</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">layered</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">simple</span></div>
+      </div>
+    </div>
+    <div class="stack-group r2">
+      <span class="stack-label">details</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">shoes</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">texture</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">bag</span></div>
+      </div>
+    </div>
+    <div class="stack-group r3">
+      <span class="stack-label">thrifted</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">find #1</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">find #2</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">find #3</span></div>
+      </div>
+    </div>
+    <div class="stack-group r4">
+      <span class="stack-label">inspo</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">ref</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">mood</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">palette</span></div>
+      </div>
+    </div>
     <span class="sticker" style="top:-12px; right:10%;">ootd ✶</span>
   </div>
-  <a href="#" class="btn-more">see more</a>
+  <div class="gallery-view"></div>
 </section>
 
 <!-- SKETCHING -->
@@ -470,14 +604,41 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <p class="tag">a progress log — watching the line get a little more sure of itself.</p>
   </div>
   <div class="moodboard">
-    <div class="frame f-sq r1"><div class="ph"></div><span class="caption">day 01</span></div>
-    <div class="frame f-tall r3"><div class="ph"></div><span class="caption">studies</span></div>
-    <div class="frame f-wide r2"><div class="ph"></div><span class="caption">gesture</span></div>
-    <div class="frame f-small r4"><div class="ph"></div><span class="caption">ink</span></div>
-    <div class="frame f-sq r5"><div class="ph"></div><span class="caption">latest</span></div>
+    <div class="stack-group r1">
+      <span class="stack-label">figures</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">week 01</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">week 02</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">week 03</span></div>
+      </div>
+    </div>
+    <div class="stack-group r2">
+      <span class="stack-label">still life</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">objects</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">plants</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">light</span></div>
+      </div>
+    </div>
+    <div class="stack-group r3">
+      <span class="stack-label">ink</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">linework</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">hatching</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">brush</span></div>
+      </div>
+    </div>
+    <div class="stack-group r4">
+      <span class="stack-label">digital</span>
+      <div class="photo-stack">
+        <div class="frame"><div class="ph"></div><span class="caption">draft</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">colour</span></div>
+        <div class="frame"><div class="ph"></div><span class="caption">final</span></div>
+      </div>
+    </div>
     <span class="sticker" style="bottom:-12px; left:14%;">getting there! ✎</span>
   </div>
-  <a href="#" class="btn-more">see more</a>
+  <div class="gallery-view"></div>
 </section>
 
 <!-- FOOTER -->
@@ -499,33 +660,128 @@ const obs = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-// see more — expand section, collapse others
-document.querySelectorAll('.btn-more').forEach(btn => {
-  btn.addEventListener('click', e => {
-    e.preventDefault();
-    const active = btn.closest('.section');
-    const isExpanded = active.classList.contains('is-expanded');
-    const all = document.querySelectorAll('.section');
+// gallery expand on stack click
+(function () {
+  const galRots = [-2, 1.5, -1, 2.5, -1.5, 1, -2.5, 2, -1];
 
-    if (isExpanded) {
-      active.classList.remove('is-expanded');
-      all.forEach(s => {
-        s.classList.remove('is-collapsed');
-        requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('is-hidden')));
-      });
-      btn.textContent = 'see more';
-    } else {
-      active.classList.add('is-expanded');
-      all.forEach(s => {
-        if (s !== active) {
-          s.classList.add('is-hidden');
-          setTimeout(() => s.classList.add('is-collapsed'), 420);
-        }
-      });
-      btn.textContent = 'see less';
-    }
+  function buildGallery(view, label, captions) {
+    const items = [...captions];
+    while (items.length < 9) items.push(`#0${items.length + 1}`);
+    view.innerHTML = `
+      <div class="gallery-head">
+        <button class="gallery-back">← back</button>
+        <span class="gallery-title">${label}</span>
+      </div>
+      <div class="gallery-grid">
+        ${items.map((cap, i) => `
+          <div class="frame gallery-frame" style="transform:rotate(${galRots[i % galRots.length]}deg)">
+            <div class="ph"></div>
+            <span class="caption">${cap}</span>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  function expandGallery(section, label, captions) {
+    if (section.classList.contains('is-expanded')) return;
+    section.classList.add('is-expanded');
+    const moodboard = section.querySelector('.moodboard');
+    const view      = section.querySelector('.gallery-view');
+    const all       = document.querySelectorAll('.section');
+
+    // hide other sections
+    all.forEach(s => {
+      if (s !== section) {
+        s.classList.add('is-hidden');
+        setTimeout(() => s.classList.add('is-collapsed'), 420);
+      }
+    });
+
+    // lock height, fade out moodboard
+    section.style.overflow = 'hidden';
+    section.style.height   = section.offsetHeight + 'px';
+    moodboard.style.transition = 'opacity 0.3s ease';
+    moodboard.style.opacity    = '0';
+
+    setTimeout(() => {
+      moodboard.style.display = 'none';
+      buildGallery(view, label, captions);
+      view.classList.add('show');
+
+      // attach back button
+      view.querySelector('.gallery-back').addEventListener('click', () => collapseGallery(section));
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        section.style.transition = 'height 0.55s cubic-bezier(0.4,0,0.2,1)';
+        section.style.height     = section.scrollHeight + 'px';
+        view.classList.add('visible');
+        setTimeout(() => {
+          section.style.height   = 'auto';
+          section.style.overflow = '';
+          section.style.transition = '';
+        }, 580);
+      }));
+    }, 320);
+  }
+
+  function collapseGallery(section) {
+    const moodboard = section.querySelector('.moodboard');
+    const view      = section.querySelector('.gallery-view');
+    const all       = document.querySelectorAll('.section');
+
+    // fade gallery out
+    view.classList.remove('visible');
+
+    setTimeout(() => {
+      // lock the current (tall) height
+      const expandedH = section.offsetHeight;
+      section.style.overflow   = 'hidden';
+      section.style.transition = '';
+      section.style.height     = expandedH + 'px';
+
+      // swap content
+      view.classList.remove('show');
+      view.innerHTML = '';
+      moodboard.style.display    = '';
+      moodboard.style.opacity    = '0';
+      moodboard.style.transition = '';
+
+      // measure natural collapsed height without painting it
+      section.style.height = 'auto';
+      const collapsedH = section.getBoundingClientRect().height;
+      section.style.height = expandedH + 'px'; // snap back before paint
+
+      // animate down to collapsed height + fade moodboard in together
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        section.style.transition   = 'height 0.5s cubic-bezier(0.4,0,0.2,1)';
+        section.style.height       = collapsedH + 'px';
+        moodboard.style.transition = 'opacity 0.4s ease';
+        moodboard.style.opacity    = '1';
+
+        setTimeout(() => {
+          section.style.height     = 'auto';
+          section.style.overflow   = '';
+          section.style.transition = '';
+          moodboard.style.transition = '';
+          section.classList.remove('is-expanded');
+
+          all.forEach(s => {
+            s.classList.remove('is-collapsed');
+            requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('is-hidden')));
+          });
+        }, 520);
+      }));
+    }, 370);
+  }
+
+  document.querySelectorAll('.stack-group').forEach(group => {
+    group.addEventListener('click', () => {
+      const section  = group.closest('.section');
+      const label    = group.querySelector('.stack-label').textContent;
+      const captions = [...group.querySelectorAll('.caption')].map(c => c.textContent);
+      expandGallery(section, label, captions);
+    });
   });
-});
+})();
 
 // subtle parallax on hero floaties (gentle, complements the orbit drift)
 document.addEventListener('mousemove', (e) => {
@@ -540,3 +796,4 @@ document.addEventListener('mousemove', (e) => {
 </script>
 </body>
 </html>
+ 

@@ -369,6 +369,143 @@ body {
   z-index: 2;
 }
 
+/* ── album covers — photography section only ── */
+.photo-stack .album {
+  display: block;
+  margin: 0;
+  overflow: visible;
+  cursor: pointer;
+}
+.photo-stack .album:hover .album-disc { right: -78px; }
+
+.album-cover {
+  width: 180px; height: 180px;
+  border-radius: 5px;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  box-shadow: 8px 10px 28px rgba(20,28,34,0.52);
+  flex-shrink: 0;
+}
+
+.album-disc {
+  position: absolute;
+  top: 50%;
+  right: -24px;
+  transform: translateY(-50%);
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  z-index: 1;
+  background: conic-gradient(
+    from 0deg,
+    #d2d2d2 0deg,   #f2f2f2 40deg,  #b4b4b4 80deg,
+    #eaeaea 120deg, #c6c6c6 160deg, #f8f8f8 200deg,
+    #bdbdbd 240deg, #e4e4e4 280deg, #cbcbcb 320deg,
+    #d2d2d2 360deg
+  );
+  box-shadow: 3px 0 12px rgba(0,0,0,0.28);
+  transition: right 0.45s cubic-bezier(0.34,1.56,0.64,1);
+}
+.album-disc::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 8px  rgba(0,0,0,0.06),
+    0 0 0 18px rgba(0,0,0,0.04),
+    0 0 0 28px rgba(0,0,0,0.025);
+}
+.album-disc::after {
+  content: '';
+  position: absolute;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #181818;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.22);
+}
+
+.cover-label {
+  position: absolute;
+  bottom: 12px; left: 12px;
+  font-family: var(--pixel);
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.82);
+  letter-spacing: 0.1em;
+  z-index: 2;
+}
+
+/* nature */
+.nature-art { background: linear-gradient(155deg, #1a3a18 0%, #2d5c26 45%, #4a8c3c 75%, #72b060 100%); }
+.nature-art::before {
+  content: '';
+  position: absolute;
+  bottom: -10px; left: -10px; right: -10px; height: 55%;
+  background: radial-gradient(ellipse at 50% 110%, rgba(55,105,38,0.95) 0%, transparent 65%);
+}
+.nature-art::after {
+  content: '';
+  position: absolute;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,220,80,0.92) 0%, rgba(255,175,35,0.55) 60%, transparent 100%);
+  top: 22px; right: 22px;
+  box-shadow: 0 0 26px rgba(255,200,55,0.5);
+}
+
+/* portraits */
+.portraits-art { background: linear-gradient(140deg, #5a3030 0%, #8a5044 50%, #c08060 100%); }
+.portraits-art::before {
+  content: '';
+  position: absolute;
+  width: 70px; height: 70px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  top: 50%; left: 50%; transform: translate(-50%, -52%);
+}
+.portraits-art::after {
+  content: '';
+  position: absolute;
+  width: 108px; height: 108px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  top: 50%; left: 50%; transform: translate(-50%, -52%);
+}
+
+/* street */
+.street-art { background: linear-gradient(180deg, #0c0c1a 0%, #181828 60%, #22223a 100%); }
+.street-art::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.street-art::after {
+  content: '';
+  position: absolute;
+  bottom: 28px; left: 0; right: 0; height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(120,160,255,0.85), transparent);
+  box-shadow: 0 0 10px rgba(120,160,255,0.6);
+}
+
+/* film */
+.film-art { background: #080808; }
+.film-art::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.22) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  opacity: 0.5;
+}
+.film-art::after {
+  content: '';
+  position: absolute;
+  top: 8px; bottom: 8px; left: 8px; right: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 2px;
+}
+
 /* gallery view */
 .gallery-view { display: none; opacity: 0; transition: opacity 0.35s ease; }
 .gallery-view.show { display: block; }
@@ -490,6 +627,7 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <a href="#photo">photo</a>
     <a href="#fashion">fashion</a>
     <a href="#sketch">sketch</a>
+    <a href="#crate">music</a>
   </nav>
 </div>
 
@@ -517,33 +655,25 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <div class="stack-group r1">
       <span class="stack-label">nature</span>
       <div class="photo-stack">
-        <div class="frame"><div class="ph"></div><span class="caption">forest</span></div>
-        <div class="frame"><div class="ph"></div><span class="caption">shore</span></div>
-        <div class="frame"><div class="ph"></div><span class="caption">sky</span></div>
+        <div class="album"><div class="album-cover nature-art"><span class="cover-label">nature</span></div><div class="album-disc"></div></div>
       </div>
     </div>
     <div class="stack-group r2">
       <span class="stack-label">portraits</span>
       <div class="photo-stack">
-        <div class="frame"><div class="ph"></div><span class="caption">soft light</span></div>
-        <div class="frame"><div class="ph"></div><span class="caption">candid</span></div>
-        <div class="frame"><div class="ph"></div><span class="caption">close up</span></div>
+        <div class="album"><div class="album-cover portraits-art"><span class="cover-label">portraits</span></div><div class="album-disc"></div></div>
       </div>
     </div>
     <div class="stack-group r3">
       <span class="stack-label">street</span>
       <div class="photo-stack">
-        <div class="frame"><div class="ph"></div><span class="caption">city</span></div>
-        <div class="frame"><div class="ph"></div><span class="caption">motion</span></div>
-        <div class="frame"><div class="ph"></div><span class="caption">night</span></div>
+        <div class="album"><div class="album-cover street-art"><span class="cover-label">street</span></div><div class="album-disc"></div></div>
       </div>
     </div>
     <div class="stack-group r4">
       <span class="stack-label">film</span>
       <div class="photo-stack">
-        <div class="frame"><div class="ph"></div><span class="caption">grain</span></div>
-        <div class="frame"><div class="ph"></div><span class="caption">expired</span></div>
-        <div class="frame"><div class="ph"></div><span class="caption">double</span></div>
+        <div class="album"><div class="album-cover film-art"><span class="cover-label">film</span></div><div class="album-disc"></div></div>
       </div>
     </div>
     <span class="sticker" style="top:15px; left:8%;">my faves ♡</span>
@@ -639,6 +769,16 @@ footer .copy { font-family: var(--pixel); font-size: 1rem; color: var(--ink-soft
     <span class="sticker" style="bottom:-12px; left:14%;">getting there! ✎</span>
   </div>
   <div class="gallery-view"></div>
+</section>
+
+<!-- MUSIC / ALBUM CRATE -->
+<section class="section" id="crate" style="padding: 0; overflow: hidden;">
+  <iframe
+    src="crate.html"
+    style="width:100%; height:90vh; border:none; display:block; border-radius:30px;"
+    title="Album Crate"
+    loading="lazy"
+  ></iframe>
 </section>
 
 <!-- FOOTER -->
